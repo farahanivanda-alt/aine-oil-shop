@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>یک روز در نفت‌فروشی قدیم | جشنواره آینه</title>
+<meta name="description" content="پروژه مطالعات اجتماعی پایه هفتم — نفت‌فروشی در قدیم">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ead8;color:#2d2117;line-height:1.9}
+header{background:linear-gradient(135deg,#3b2415,#8b5a2b);color:#fff;padding:42px 20px;text-align:center}
+.badge{display:inline-block;background:#e8c27a;color:#3b2415;padding:5px 14px;border-radius:999px;font-weight:700}
+h1{font-size:clamp(28px,6vw,52px);margin:14px 0 5px}header p{margin:6px auto;max-width:760px}
+main{max-width:1050px;margin:auto;padding:25px 16px}.card{background:#fffaf0;border:1px solid #d8c29e;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 7px 22px #4b32141a}
+h2{color:#70431e;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.item{background:#f8eedc;border-radius:15px;padding:17px;border-right:5px solid #a56b2b}
+button{border:0;border-radius:12px;padding:12px 18px;background:#70431e;color:white;font-size:16px;cursor:pointer}
+button:hover{opacity:.9}.timeline{display:none;margin-top:15px}.timeline.show{display:block}
+footer{text-align:center;background:#2d2117;color:#f8ead2;padding:28px 16px;margin-top:30px}
+.small{font-size:.9rem;color:#6b5a48}.required{background:#fff1c9;border:2px dashed #9b6b22;padding:16px;border-radius:14px}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">جشنواره آینه • مطالعات اجتماعی</span>
+<h1>یک روز در نفت‌فروشی قدیم</h1>
+<p>سفر کوتاهی به دنیای نفت‌فروشی‌ها و شیوه زندگی مردم در گذشته</p>
+</header>
+<main>
+<section class="card">
+<h2>نفت‌فروشی قدیم چه بود؟</h2>
+<p>پیش از گسترش فروشگاه‌های امروزی، نفت یکی از سوخت‌های مهم زندگی روزمره بود. نفت‌فروشی محلی بود که مردم برای تهیه نفت چراغ و دیگر نیازهای سوختی به آن مراجعه می‌کردند.</p>
+</section>
+
+<section class="card">
+<h2>در یک نفت‌فروشی چه می‌دیدیم؟</h2>
+<div class="grid">
+<div class="item"><b>🛢️ مخزن و ظرف نفت</b><br>نفت در ظرف‌ها و مخزن‌های مخصوص نگهداری می‌شد.</div>
+<div class="item"><b>🪣 ظرف مشتری</b><br>مشتری برای بردن نفت، ظرف مناسب همراه خود می‌آورد.</div>
+<div class="item"><b>⚖️ اندازه‌گیری</b><br>فروشنده مقدار مورد نیاز مشتری را اندازه‌گیری می‌کرد.</div>
+<div class="item"><b>🏮 چراغ نفتی</b><br>نفت برای روشنایی خانه‌ها اهمیت زیادی داشت.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🎬 یک روز در نفت‌فروشی</h2>
+<p>روی دکمه بزن و مراحل یک مراجعه فرضی را ببین:</p>
+<button onclick="showDay()">شروع داستان</button>
+<div id="story" class="timeline"></div>
+</section>
+
+<section class="card">
+<h2>چرا نفت مهم بود؟</h2>
+<div class="grid">
+<div class="item">روشنایی خانه‌ها</div>
+<div class="item">گرما و سوخت</div>
+<div class="item">بخشی از زندگی اقتصادی مردم</div>
+<div class="item">نقش مهم نفت در تاریخ معاصر ایران</div>
+</div>
+</section>
+
+<section class="card">
+<h2>اعضای گروه</h2>
+<p><b>سرگروه:</b> وندا فراهانی</p>
+<p>شکرانه حیدری • عسل نوری • باران حسنی • سارا معصومی • الینا قربانی • آوین محمدی • سارا منتظری • مهسا احمدی • روشان خزایی • مرسانا شمسعلی</p>
+<p><b>دبیر:</b> سرکار خانم نرگس نوری</p>
+<p><b>مدرسه:</b> نمونه دولتی دخترانه شهید زارع — <b>کلاس:</b> ۷/۵</p>
+</section>
+
+<section class="required">
+<b>متن موردنیاز دبیرخانه:</b><br>
+در راستای برنامه عملیاتی دبیرخانه کشوری درس مطالعات اجتماعی متوسطه اول مستقر در استان البرز
+</section>
+</main>
+<footer>
+<p>پروژه «نفت‌فروشی در قدیم» — گروه دانش‌آموزی پایه هفتم</p>
+<p class="small">این صفحه برای نمایش در QR Code پروژه طراحی شده است.</p>
+</footer>
+<script>
+function showDay(){
+const s=document.getElementById('story');
+s.className='timeline show';
+s.innerHTML='<div class="grid">'+
+'<div class="item"><b>۱. ورود</b><br>مشتری وارد نفت‌فروشی می‌شود و مقدار مورد نیازش را اعلام می‌کند.</div>'+
+'<div class="item"><b>۲. اندازه‌گیری</b><br>فروشنده مقدار نفت را اندازه‌گیری می‌کند.</div>'+
+'<div class="item"><b>۳. تحویل</b><br>نفت داخل ظرف مشتری ریخته می‌شود.</div>'+
+'<div class="item"><b>۴. بازگشت به خانه</b><br>مشتری نفت را برای استفاده در خانه با خود می‌برد.</div>'+
+'</div>';
+}
+</script>
+</body>
+</html>
