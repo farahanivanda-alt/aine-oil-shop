@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bale Web — گروه</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#e9eef3;color:#20242a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#e9eef3;color:#20242a}
 .app{min-height:100vh;display:grid;grid-template-columns:320px 1fr}
 .sidebar{background:#fff;border-left:1px solid #dce1e7;padding:18px}
-.brand{font-size:24px;font-weight:800;margin-bottom:18px}.search{width:100%;padding:12px;border:1px solid #d8dee6;border-radius:12px}
-.chat{padding:14px;margin-top:12px;background:#eef5ff;border-radius:14px}.chat b{display:block}.muted{color:#7a8490;font-size:13px}
-.main{display:flex;flex-direction:column;min-width:0}.top{background:#fff;padding:16px 20px;border-bottom:1px solid #dce1e7}.messages{flex:1;padding:22px;overflow:auto;max-height:calc(100vh - 150px)}
-.msg{max-width:70%;padding:10px 14px;margin:9px 0;border-radius:15px;background:#fff;box-shadow:0 2px 8px #0000000d}.mine{margin-right:auto;background:#dff5e8}.meta{font-size:11px;color:#7a8490;margin-bottom:4px}
-.composer{background:#fff;padding:14px;display:flex;gap:10px;border-top:1px solid #dce1e7}.composer input{flex:1;padding:13px;border:1px solid #ccd4dd;border-radius:13px;font-size:15px}.composer button{border:0;border-radius:13px;padding:0 20px;background:#249b61;color:#fff;font-weight:700;cursor:pointer}.composer button:disabled{background:#b8c0c8;cursor:not-allowed}
+.brand{font-size:24px;font-weight:800;margin-bottom:18px}
+.search{width:100%;padding:12px;border:1px solid #d8dee6;border-radius:12px}
+.chat{padding:14px;margin-top:12px;background:#eef5ff;border-radius:14px}
+.chat b{display:block}.muted{color:#7a8490;font-size:13px}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{background:#fff;padding:16px 20px;border-bottom:1px solid #dce1e7}
+.messages{flex:1;padding:22px;overflow:auto;max-height:calc(100vh - 150px)}
 .notice{padding:10px 14px;background:#fff4d6;color:#745400;border-radius:12px;margin:12px 22px 0;font-size:13px}
-@media(max-width:750px){.app{grid-template-columns:1fr}.sidebar{display:none}.msg{max-width:88%}}
+.chatbox{background:#fff;border-radius:16px;padding:12px;margin-top:12px}
+@media(max-width:750px){.app{grid-template-columns:1fr}.sidebar{display:none}}
 </style>
 </head>
 <body>
@@ -24,57 +28,34 @@
   <input class="search" placeholder="جستجو">
   <div class="chat">
     <b>beni @meli</b>
-    <span class="muted">21 Members، 1 Online</span>
+    <span class="muted">گروه پیام‌رسان</span>
   </div>
 </aside>
+
 <section class="main">
   <header class="top">
-    <b>beni @meli</b><div class="muted">21 Members، 1 Online</div>
+    <b>beni @meli</b>
+    <div class="muted">پیام‌های مشترک گروه</div>
   </header>
-  <div class="notice" id="notice"></div>
-  <main class="messages" id="messages">
-    <div class="msg"><div class="meta">ملورین خواجه زاده • 05:08</div>باشه</div>
-    <div class="msg"><div class="meta">ملورین خواجه زاده</div>ما ارسال پیام را بستیم ما اینجا عکس می‌زاریم و شما لایک می‌کنید</div>
+
+  <div class="notice">
+    💬 این بخش واقعاً آنلاین و مشترک است؛ پیام‌هایی که اعضا ارسال کنند برای بقیه هم نمایش داده می‌شود.
+    برای ارسال پیام باید با حساب GitHub وارد شوید.
+  </div>
+
+  <main class="messages">
+    <div class="chatbox">
+      <script src="https://utteranc.es/client.js"
+        repo="farahanivanda-alt/aine-oil-shop"
+        issue-term="bale-group-chat"
+        label="group-chat"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
   </main>
-  <form class="composer" id="composer">
-    <input id="text" autocomplete="off" placeholder="پیام..." aria-label="پیام">
-    <button id="send" type="submit">ارسال</button>
-  </form>
 </section>
 </div>
-<script>
-const ADMIN_NAME='وندا فراهانی';
-const messages=document.getElementById('messages');
-const input=document.getElementById('text');
-const send=document.getElementById('send');
-const notice=document.getElementById('notice');
-let currentUser=localStorage.getItem('baleUser');
-
-if(!currentUser){
-  currentUser=prompt('نام شما را وارد کنید:') || '';
-  localStorage.setItem('baleUser',currentUser);
-}
-const canSend=currentUser.trim()===ADMIN_NAME;
-input.disabled=!canSend;
-send.disabled=!canSend;
-notice.textContent=canSend
- ? 'ارسال پیام برای شما فعال است.'
- : 'ارسال پیام در این گروه برای این کاربر غیرفعال است.';
-
-document.getElementById('composer').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!canSend)return;
-  const value=input.value.trim();
-  if(!value)return;
-  const el=document.createElement('div');
-  el.className='msg mine';
-  el.innerHTML='<div class="meta"></div>';
-  el.querySelector('.meta').textContent=ADMIN_NAME+' • همین الان';
-  el.append(document.createTextNode(value));
-  messages.appendChild(el);
-  input.value='';
-  messages.scrollTop=messages.scrollHeight;
-});
-</script>
 </body>
 </html>
